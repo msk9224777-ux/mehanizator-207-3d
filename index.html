@@ -142,6 +142,9 @@ table(furnitureSecond,6.95,5.5,1.1,.8,0xa58a65);
 box(roof,9.6,.2,8.75,4.0,0,3.7,0x53635e);label(roof,'Рулонное покрытие',4.0,.7,3.7);
 const flap=box(roof,1.4,.07,.65,2.2,.25,1.0,C.risk);flap.rotation.x=-.35;label(roof,'Приподнятый участок',2.2,1.2,1.0,'#a44338',3.2);
 
+// Ориентация по фактическому входу: при входе через террасу гараж слева
+house.traverse(o=>{if(o===house)return;o.position.x=-o.position.x;o.rotation.y=-o.rotation.y});
+
 const panel=document.getElementById('panel');
 const texts={
   site:'<h2>Участок 717 м²</h2><span class="badge">Север условно</span><p>Дом стоит на верхней террасе. Отдельно показаны въезд ≈15 м, септик, бытовка, деревья и подпорные стены.</p><p class="warn">Положение строений и высоты рельефа концептуальные. Для строительных решений нужен обмер.</p>',
@@ -167,7 +170,7 @@ function setMode(mode){
   const mobile=innerWidth<760;
   if(mode==='site'){target.set(0,0,-1);camera.position.set(...(mobile?[43,53,50]:[29,37,34]))}
   else {
-    target.copy(house.position).add(new THREE.Vector3(5.2,mode==='second'?3.2:1.2,3.5));
+    target.copy(house.position).add(new THREE.Vector3(-4.0,mode==='second'?3.2:1.2,3.5));
     const offset=mobile?(mode==='all'?[16,26,20]:[12,23,14]):(mode==='all'?[10,18,13]:[7,15,9]);
     camera.position.copy(target).add(new THREE.Vector3(...offset));
   }
