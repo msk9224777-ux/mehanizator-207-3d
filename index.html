@@ -97,8 +97,8 @@ const cx=429001,cy=1309960;
 const shape=new THREE.Shape();coords.forEach(([x,y],i)=>{const px=y-cy,py=x-cx;i?shape.lineTo(px,py):shape.moveTo(px,py)});shape.closePath();
 const plot=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:0x9dbb91,side:THREE.DoubleSide,roughness:1}));plot.rotation.x=-Math.PI/2;plot.receiveShadow=true;site.add(plot);
 const borderPoints=coords.map(([x,y])=>new THREE.Vector3(y-cy,.08,-(x-cx)));borderPoints.push(borderPoints[0].clone());const border=new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPoints),new THREE.LineBasicMaterial({color:0xe8d665}));site.add(border);
-box(site,15,.12,2.2,18,.02,10,0xb9b8ad,false);label(site,'Въезд ≈15 м',18,.7,10);
-box(site,3,.05,34,26,.01,2,0x858c83,false);label(site,'Дорога',26,.6,-8);
+box(site,17,.12,2.2,13.2,.02,0,0xb9b8ad,false);label(site,'Личный въезд 15–17 м',13.2,.7,0);
+box(site,3,.05,34,22,.01,0,0x858c83,false);label(site,'Улица',22,.6,-8);
 const septic=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,.35,24),material(0x638da5));septic.position.set(-4,.18,3);site.add(septic);label(site,'Септик',-4,.7,3);
 box(site,3,2.1,2.2,-7,.05,-4,0xc9c1aa);box(site,3.3,.25,2.5,-7,2.15,-4,0x5e7770);label(site,'Офис / бытовка',-7,2.9,-4);
 wall(site,-11,8,-10,-10,0,1.25,0x8c8170);label(site,'Подпорная стена',-10.5,1.8,-1,'#9a493c');
@@ -106,7 +106,7 @@ wall(site,9,10,11,-4,0,1.1,0x8c8170);
 for(const [x,z,s] of [[-10,14,1.2],[-6,16,1],[-11,-10,1.2],[12,-12,1],[8,16,1.1],[-2,19,.9]])tree(site,x,z,s);
 const north=new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(13,.2,5),4,0xb44d40,.9,.5);site.add(north);label(site,'СЕВЕР',13,1.1,0,'#9a493c',2.5);
 
-const house=group(site,'Дом');house.position.set(17.5,.2,3.5);
+const house=group(site,'Дом');house.position.set(4,.2,-3.5);
 const first=group(house,'1 этаж');const second=group(house,'2 этаж');second.position.y=3.05;const roof=group(house,'Крыша');roof.position.y=5.95;
 const furnitureFirst=group(first,'Мебель 1');const furnitureSecond=group(second,'Мебель 2');
 
@@ -155,7 +155,7 @@ house.traverse(o=>{if(o===house)return;o.position.x=-o.position.x;o.rotation.y=-
 
 const panel=document.getElementById('panel');
 const texts={
-  site:'<h2>Участок 717 м²</h2><span class="badge">Проверено по Google и Яндексу</span><p>Дом показан внутри контура, ближе к дороге. Дорога находится справа от дома. Отдельно отмечены въезд ≈15 м, септик, бытовка и подпорные стены.</p><p class="warn">Рельеф и размеры концептуальные. Для строительных решений нужен обмер.</p>',
+  site:'<h2>Участок 717 м²</h2><span class="badge">Проверено по картам и планам</span><p>Дом размещён ближе к середине участка. От улицы идёт отдельный личный въезд ≈15–17 м. Отдельно отмечены септик, бытовка и подпорные стены.</p><p class="warn">Рельеф и размеры концептуальные. Для строительных решений нужен обмер.</p>',
   all:'<h2>Дом без крыши</h2><p>Оба этажа и мебель. Для просмотра комнат выберите этаж выше.</p><ul><li>Родители — бывший гараж.</li><li>Мальчики — комната 10.</li><li>Девочка — комната 11.</li></ul>',
   first:'<h2>Первый этаж</h2><ul><li>Родители: кровать 1,6 × 2 м, шкаф, две тумбы. Изголовье к верхней глухой стене, витраж вместо ворот — снизу по плану.</li><li>Гостиная: кухня у существующей рабочей зоны, обеденный стол и диван.</li><li>Санузел 6 показан как вариант приватного санузла.</li></ul><p class="warn">Новые проёмы и перенос санузлов требуют проверки конструктива и разводки.</p>',
   second:'<h2>Второй этаж</h2><ul><li>Мальчики: две отдельные кровати, два рабочих места у окна, шкаф.</li><li>Девочка: кровать 1,2 × 2 м, стол и шкаф.</li><li>Общая комната: диван, игровой стол и хранение.</li></ul><p>Проходы оставлены свободными. Мокрые зоны не переносятся.</p>'
