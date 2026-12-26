@@ -78,22 +78,27 @@ function desk(parent,x,z,w=1.15,d=.55,color=0xd4bd99){
   box(parent,.48,.08,.45,x,.48,z+d*.95,0x769182);box(parent,.45,.55,.08,x,.5,z+d*1.15,0x769182);
 }
 function table(parent,x,z,w=1.5,d=.9,color=0xc5a77b){box(parent,w,.1,d,x,.72,z,color);for(const dx of[-w*.4,w*.4])for(const dz of[-d*.35,d*.35])box(parent,.07,.72,.07,x+dx,.13,z+dz,C.dark)}
-function sofa(parent,x,z,w=2.1,color=0x879f91){box(parent,w,.38,.85,x,.15,z,color);box(parent,w,.65,.22,x,.35,z+.33,color);box(parent,.18,.55,.85,x-w/2+.09,.25,z,color);box(parent,.18,.55,.85,x+w/2-.09,.25,z,color)}
+function sofa(parent,x,z,w=2.1,color=0x879f91,rot=0){const g=group(parent,'Диван');g.position.set(x,0,z);g.rotation.y=rot;box(g,w,.38,.85,0,.15,0,color);box(g,w,.65,.22,0,.35,.33,color);box(g,.18,.55,.85,-w/2+.09,.25,0,color);box(g,.18,.55,.85,w/2-.09,.25,0,color)}
 function sink(parent,x,z){box(parent,.48,.75,.42,x,.15,z,0xf2f2ed);box(parent,.58,.12,.5,x,.9,z,0xf7f7f2)}
 function toilet(parent,x,z){box(parent,.4,.42,.58,x,.15,z,0xf4f4ef);box(parent,.42,.65,.18,x,.35,z+.25,0xf4f4ef)}
 function shower(parent,x,z,w=.9,d=.9){box(parent,w,.08,d,x,.15,z,0xd9eceb);box(parent,w,.06,.05,x,.25,z+d/2,C.glass);box(parent,.05,1.75,d,x-w/2,.2,z,C.glass)}
 function plant(parent,x,z){box(parent,.28,.28,.28,x,.12,z,0xa47754);const crown=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),material(0x6f936e));crown.position.set(x,.7,z);parent.add(crown)}
 function kitchen(parent,x,z){box(parent,2.4,.85,.62,x,.15,z,0xb29b7b);box(parent,2.45,.06,.67,x,1,z,0xe3ded4);box(parent,.55,.05,.4,x-.55,1.05,z,0x444a47);box(parent,.5,.04,.38,x+.55,1.05,z,0x9bc9d4)}
-function stairs(parent,x,z,base){for(let i=0;i<10;i++)box(parent,.85,.13,.22,x,base+i*.27,z+i*.22,C.wood)}
+function windowX(parent,x,z,w=1.2,base=0){box(parent,w,.9,.14,x,base+.7,z,C.glass,false)}
+function windowZ(parent,x,z,w=1.2,base=0){box(parent,.14,.9,w,x,base+.7,z,C.glass,false)}
+function doorX(parent,x,z,w=.95,base=0){box(parent,w,1.95,.12,x,base+.12,z,0x8a674c,false)}
+function doorZ(parent,x,z,w=.95,base=0){box(parent,.12,1.95,w,x,base+.12,z,0x8a674c,false)}
+function stairsDown(parent,x,z,base){for(let i=0;i<10;i++)box(parent,.85,.13,.22,x,base-i*.27,z+i*.22,C.wood)}
 function tree(parent,x,z,s=1){box(parent,.18,1.5,.18,x,0,z,0x6e5540);const m=new THREE.Mesh(new THREE.SphereGeometry(.85*s,12,10),material(0x76946f));m.position.set(x,1.8*s,z);m.castShadow=true;parent.add(m)}
 
 const site=group(scene,'Участок');
 const coords=[[428997.64,1309939.64],[429015.88,1309945.05],[429009.26,1309975.28],[429003.18,1309972.14],[428998.77,1309981.99],[428987.58,1309977.26]];
 const cx=429001,cy=1309960;
-const shape=new THREE.Shape();coords.forEach(([x,y],i)=>{const px=x-cx,py=y-cy;i?shape.lineTo(px,py):shape.moveTo(px,py)});shape.closePath();
+const shape=new THREE.Shape();coords.forEach(([x,y],i)=>{const px=y-cy,py=x-cx;i?shape.lineTo(px,py):shape.moveTo(px,py)});shape.closePath();
 const plot=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:0x9dbb91,side:THREE.DoubleSide,roughness:1}));plot.rotation.x=-Math.PI/2;plot.receiveShadow=true;site.add(plot);
-const borderPoints=coords.map(([x,y])=>new THREE.Vector3(x-cx,.08,-(y-cy)));borderPoints.push(borderPoints[0].clone());const border=new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPoints),new THREE.LineBasicMaterial({color:0xe8d665}));site.add(border);
-box(site,2.2,.12,15,10,.02,2,0xb9b8ad,false);label(site,'Въезд ≈15 м',10,.7,2);
+const borderPoints=coords.map(([x,y])=>new THREE.Vector3(y-cy,.08,-(x-cx)));borderPoints.push(borderPoints[0].clone());const border=new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPoints),new THREE.LineBasicMaterial({color:0xe8d665}));site.add(border);
+box(site,15,.12,2.2,18,.02,10,0xb9b8ad,false);label(site,'Въезд ≈15 м',18,.7,10);
+box(site,3,.05,34,26,.01,2,0x858c83,false);label(site,'Дорога',26,.6,-8);
 const septic=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,.35,24),material(0x638da5));septic.position.set(-4,.18,3);site.add(septic);label(site,'Септик',-4,.7,3);
 box(site,3,2.1,2.2,-7,.05,-4,0xc9c1aa);box(site,3.3,.25,2.5,-7,2.15,-4,0x5e7770);label(site,'Офис / бытовка',-7,2.9,-4);
 wall(site,-11,8,-10,-10,0,1.25,0x8c8170);label(site,'Подпорная стена',-10.5,1.8,-1,'#9a493c');
@@ -101,7 +106,7 @@ wall(site,9,10,11,-4,0,1.1,0x8c8170);
 for(const [x,z,s] of [[-10,14,1.2],[-6,16,1],[-11,-10,1.2],[12,-12,1],[8,16,1.1],[-2,19,.9]])tree(site,x,z,s);
 const north=new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(13,.2,5),4,0xb44d40,.9,.5);site.add(north);label(site,'СЕВЕР',13,1.1,0,'#9a493c',2.5);
 
-const house=group(site,'Дом');house.position.set(2,.2,-13);
+const house=group(site,'Дом');house.position.set(17.5,.2,3.5);
 const first=group(house,'1 этаж');const second=group(house,'2 этаж');second.position.y=3.05;const roof=group(house,'Крыша');roof.position.y=5.95;
 const furnitureFirst=group(first,'Мебель 1');const furnitureSecond=group(second,'Мебель 2');
 
@@ -113,16 +118,17 @@ roomFloor(first,0,4.64,1.52,5.37,0,0xd7e6e8);label(first,'WC',.75,.35,5.0);
 roomFloor(first,0,5.37,2.56,6.87,0,0xd7e6e8);label(first,'Душ 3,8',1.25,.35,6.1);
 roomFloor(first,2.56,3.86,3.58,6.87,0,0xd7e6e8);label(first,'Санузел 6',3.05,.35,5.3);
 roomFloor(first,4.27,3.72,8.11,6.87,0,0xc4d6de);label(first,'Родители · 12,1',6.2,.35,5.3);
-roomFloor(first,6.29,.17,8.24,4.19,0,0xb5cbaa);label(first,'Терраса 8',7.25,.35,2);
+roomFloor(first,6.29,.17,8.24,4.19,0,0xb5cbaa);label(first,'Прихожая 8',7.25,.35,2);
 // Наружные стены только по общему прямоугольнику
 wall(first,0,0,8.24,0,0);wall(first,8.24,0,8.24,6.87,0);wall(first,0,6.87,8.24,6.87,0);wall(first,0,0,0,6.87,0);
 // Внутренние перегородки по плану
 wall(first,0,3.86,.8,3.86,0,1.1);wall(first,1.6,3.86,5.88,3.86,0,1.1);wall(first,0,4.64,1.52,4.64,0,1.1);wall(first,0,5.37,2.56,5.37,0,1.1);wall(first,2.56,3.86,2.56,6.87,0,1.1);wall(first,3.58,3.86,3.58,6.87,0,1.1);wall(first,4.27,3.72,5.4,3.72,0,1.1);wall(first,6.3,3.72,8.11,3.72,0,1.1);
 wall(first,6.29,.17,6.29,4.19,0,1.0);wall(first,6.29,4.19,8.24,4.19,0,1.0);
-kitchen(furnitureFirst,4.3,3.35);table(furnitureFirst,2.65,1.8,1.7,1);sofa(furnitureFirst,1.1,.55,2);rug(furnitureFirst,2.6,1.8,2.5,1.7);plant(furnitureFirst,5.25,.5);
+kitchen(furnitureFirst,4.3,3.35);table(furnitureFirst,2.65,1.8,1.7,1);sofa(furnitureFirst,1.1,.55,2,0x879f91,Math.PI);rug(furnitureFirst,2.6,1.8,2.5,1.7);plant(furnitureFirst,5.25,.5);
 bed(furnitureFirst,6.2,5.1,1.6,2,0x8cabb9);wardrobe(furnitureFirst,7.75,4.15,.85);box(furnitureFirst,.42,.45,.4,5.1,.15,5.5,0xc4ad8e);box(furnitureFirst,.42,.45,.4,7.3,.15,5.5,0xc4ad8e);rug(furnitureFirst,6.2,4.4,2.2,1.3,0xa9bcc2);
 toilet(furnitureFirst,.75,5.0);sink(furnitureFirst,.45,6.15);shower(furnitureFirst,1.65,6.1,.85,.85);shower(furnitureFirst,3.05,4.8,.65,.8);toilet(furnitureFirst,3.05,6.15);
-table(furnitureFirst,7.25,2.1,1.1,.8,0xa58a65);
+wardrobe(furnitureFirst,7.85,2.8,.65);doorX(first,7.0,0,.95,0);label(first,'Вход',7,.5,0);doorZ(first,6.29,1.8,.95,0);doorZ(first,4.27,5.6,.95,0);doorZ(first,3.58,5.6,.95,0);
+windowZ(first,0,1.3,1.4);windowX(first,5.35,6.87,1.1);windowX(first,7.0,6.87,1.1);
 
 // 2 этаж: прямоугольная наружная рамка; терраса 12 внутри неё
 roomFloor(second,-.7,-.55,8.7,8,-.12,0xd0c7b4);
@@ -131,12 +137,13 @@ roomFloor(second,0,3.96,4.06,7.47,0,0xb9d2d7);label(second,'Мальчики · 
 roomFloor(second,4.06,3.96,8,7.11,0,0xd6c8d8);label(second,'Девочка · 12,4',6.0,.35,5.5);
 roomFloor(second,5.89,3.51,7.97,7.69,0,0xb5cbaa);label(second,'Терраса 12',6.95,.35,5.5);
 wall(second,-.7,-.55,8.7,-.55,0);wall(second,8.7,-.55,8.7,8,0);wall(second,-.7,8,8.7,8,0);wall(second,-.7,-.55,-.7,8,0);
-wall(second,0,3.96,1.2,3.96,0,1.1);wall(second,2,3.96,8,3.96,0,1.1);wall(second,5.89,3.51,5.89,7.69,0,1.0);wall(second,5.89,7.69,7.97,7.69,0,1.0);
-box(second,2,.04,.8,.8,.12,3.35,0x4e5b55);stairs(second,1.1,2.2,0);
+wall(second,0,3.96,1.2,3.96,0,1.1);wall(second,2,3.96,8,3.96,0,1.1);wall(second,4.06,3.96,4.06,7.47,0,1.1);wall(second,5.89,3.51,5.89,7.69,0,1.0);wall(second,5.89,7.69,7.97,7.69,0,1.0);
+box(second,2,.04,.8,.8,.12,3.35,0x4e5b55);stairsDown(second,1.1,2.2,0);
 bed(furnitureSecond,.85,5.15,.9,2,0x84a9bb);bed(furnitureSecond,2.75,5.15,.9,2,0x84a9bb);desk(furnitureSecond,.8,6.85,1.05);desk(furnitureSecond,2.55,6.85,1.05);wardrobe(furnitureSecond,3.55,4.35,.8);rug(furnitureSecond,1.85,4.45,1.7,1.1,0x9cbcc2);
 bed(furnitureSecond,4.85,4.85,1.2,2,0xc5a6bd);desk(furnitureSecond,6.65,6.55,1.1);wardrobe(furnitureSecond,7.5,4.35,.8);rug(furnitureSecond,5.7,4.4,1.7,1.1,0xd2bdc9);
-sofa(furnitureSecond,1.25,.65,2.1);table(furnitureSecond,3.75,1.5,1.3,.9,0xb7c893);wardrobe(furnitureSecond,5.35,.4,1.0);plant(furnitureSecond,4.9,3.25);
-table(furnitureSecond,6.95,5.5,1.1,.8,0xa58a65);
+sofa(furnitureSecond,1.25,.65,2.1,0x879f91,-Math.PI/2);table(furnitureSecond,3.75,1.5,1.3,.9,0xb7c893);wardrobe(furnitureSecond,5.35,.4,1.0);plant(furnitureSecond,4.9,3.25);
+table(furnitureSecond,6.95,5.5,1.1,.8,0xa58a65);doorX(second,6.4,3.96,.95,0);doorZ(second,5.89,5.4,.95,0);
+windowX(second,2.0,7.47,1.5);windowZ(second,8,1.5,1.3);windowZ(second,0,1.5,1.3);
 
 // Плоская крыша и видимый дефект покрытия
 box(roof,9.6,.2,8.75,4.0,0,3.7,0x53635e);label(roof,'Рулонное покрытие',4.0,.7,3.7);
@@ -147,7 +154,7 @@ house.traverse(o=>{if(o===house)return;o.position.x=-o.position.x;o.rotation.y=-
 
 const panel=document.getElementById('panel');
 const texts={
-  site:'<h2>Участок 717 м²</h2><span class="badge">Север условно</span><p>Дом стоит на верхней террасе. Отдельно показаны въезд ≈15 м, септик, бытовка, деревья и подпорные стены.</p><p class="warn">Положение строений и высоты рельефа концептуальные. Для строительных решений нужен обмер.</p>',
+  site:'<h2>Участок 717 м²</h2><span class="badge">Проверено по Google и Яндексу</span><p>Дом показан внутри контура, ближе к дороге. Дорога находится справа от дома. Отдельно отмечены въезд ≈15 м, септик, бытовка и подпорные стены.</p><p class="warn">Рельеф и размеры концептуальные. Для строительных решений нужен обмер.</p>',
   all:'<h2>Дом без крыши</h2><p>Оба этажа и мебель. Для просмотра комнат выберите этаж выше.</p><ul><li>Родители — бывший гараж.</li><li>Мальчики — комната 10.</li><li>Девочка — комната 11.</li></ul>',
   first:'<h2>Первый этаж</h2><ul><li>Родители: кровать 1,6 × 2 м, шкаф, две тумбы.</li><li>Гостиная: кухня у существующей рабочей зоны, обеденный стол и диван.</li><li>Санузел 6 показан как вариант приватного санузла.</li></ul><p class="warn">Новые проёмы и перенос санузлов требуют проверки конструктива и разводки.</p>',
   second:'<h2>Второй этаж</h2><ul><li>Мальчики: две отдельные кровати, два рабочих места у окна, шкаф.</li><li>Девочка: кровать 1,2 × 2 м, стол и шкаф.</li><li>Общая комната: диван, игровой стол и хранение.</li></ul><p>Проходы оставлены свободными. Мокрые зоны не переносятся.</p>'
